@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: review-api
+server:
+  address: 127.0.0.1
+  port: 8084
+commerce:
+  reviews:
+    mode: normal

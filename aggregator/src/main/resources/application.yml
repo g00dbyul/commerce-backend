@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: aggregator
+server:
+  address: 127.0.0.1
+  port: 8080
+commerce:
+  upstreams:
+    product:
+      base-url: http://127.0.0.1:8081
+      timeout: 500ms
+    price:
+      base-url: http://127.0.0.1:8082
+      timeout: 500ms
+    inventory:
+      base-url: http://127.0.0.1:8083
+      timeout: 500ms
+    reviews:
+      base-url: http://127.0.0.1:8084
+      timeout: 1500ms
