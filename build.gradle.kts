@@ -48,5 +48,12 @@ project(":aggregator") {
     dependencies {
         "implementation"("org.springframework.boot:spring-boot-starter-webclient")
         "implementation"("org.springframework.boot:spring-boot-starter-actuator")
+        "testImplementation"("org.springframework.boot:spring-boot-starter-webflux-test")
+        "testImplementation"("io.projectreactor:reactor-test")
+        "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
+    }
+
+    tasks.named<Test>("test") {
+        useJUnitPlatform()
     }
 }
