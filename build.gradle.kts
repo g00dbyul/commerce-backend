@@ -2,9 +2,9 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 plugins {
-    kotlin("jvm") version "2.2.21" apply false
-    kotlin("plugin.spring") version "2.2.21" apply false
-    id("org.springframework.boot") version "3.5.16" apply false
+    kotlin("jvm") version "2.4.21" apply false
+    kotlin("plugin.spring") version "2.4.21" apply false
+    id("org.springframework.boot") version "4.2.1" apply false
 }
 
 subprojects {
@@ -39,7 +39,21 @@ configure(subprojects.filter { it.name != "api-contract" }) {
         "implementation"(project(":api-contract"))
         "implementation"("org.springframework.boot:spring-boot-starter-validation")
         "implementation"("org.springframework.boot:spring-boot-starter-webflux")
-        "implementation"("com.fasterxml.jackson.module:jackson-module-kotlin")
+        "implementation"("tools.jackson.module:jackson-module-kotlin")
         "implementation"(kotlin("reflect"))
+    }
+}
+
+project(":aggregator") {
+    dependencies {
+        "implementation"("org.springframework.boot:spring-boot-starter-webclient")
+        "implementation"("org.springframework.boot:spring-boot-starter-actuator")
+        "testImplementation"("org.springframework.boot:spring-boot-starter-webflux-test")
+        "testImplementation"("io.projectreactor:reactor-test")
+        "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
+    }
+
+    tasks.named<Test>("test") {
+        useJUnitPlatform()
     }
 }
