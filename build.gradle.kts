@@ -47,5 +47,6 @@ configure(subprojects.filter { it.name != "api-contract" }) {
 project(":aggregator") {
     dependencies {
         "implementation"("org.springframework.boot:spring-boot-starter-webclient")
+        "implementation"("org.springframework.boot:spring-boot-starter-actuator")
     }
 }
