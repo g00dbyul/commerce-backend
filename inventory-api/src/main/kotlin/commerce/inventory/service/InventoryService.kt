@@ -4,8 +4,6 @@ import commerce.api.error.ApiErrorCode
 import commerce.api.error.ApiException
 import commerce.api.model.InventoryResponse
 import org.springframework.stereotype.Service
-import reactor.core.publisher.Mono
-import java.time.Duration
 
 @Service
 class InventoryService {
@@ -14,8 +12,9 @@ class InventoryService {
         InventoryResponse("1002", 0),
     ).associateBy(InventoryResponse::productId)
 
-    fun inventory(productId: String): Mono<InventoryResponse> {
+    fun inventory(productId: String): InventoryResponse {
         val inventory = inventoryByProduct[productId] ?: throw ApiException(ApiErrorCode.INVENTORY_NOT_FOUND)
-        return Mono.just(inventory).delayElement(Duration.ofMillis(150))
+        Thread.sleep(150)
+        return inventory
     }
 }

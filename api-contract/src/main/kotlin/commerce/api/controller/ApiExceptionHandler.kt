@@ -8,7 +8,7 @@ import org.apache.commons.logging.LogFactory
 import org.springframework.http.HttpStatus
 import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
-import org.springframework.web.ErrorResponseException
+import org.springframework.web.ErrorResponse
 import org.springframework.web.bind.annotation.ExceptionHandler
 import org.springframework.web.bind.annotation.RestControllerAdvice
 import org.springframework.web.method.annotation.HandlerMethodValidationException
@@ -25,11 +25,16 @@ class ApiExceptionHandler {
         val invalidProductId = !error.isForReturnValue && error.parameterValidationResults.any {
             it.methodParameter.hasParameterAnnotation(ValidProductId::class.java)
         }
-        return if (invalidProductId) response(ApiErrorCode.INVALID_PRODUCT_ID) else handleFrameworkError(error)
+        return if (invalidProductId) response(ApiErrorCode.INVALID_PRODUCT_ID) else handleRequestError(error)
     }
 
-    @ExceptionHandler(ErrorResponseException::class)
-    fun handleFrameworkError(error: ErrorResponseException): ResponseEntity<ApiError> {
+    @ExceptionHandler(Exception::class)
+    fun handleRequestError(error: Exception): ResponseEntity<ApiError> {
+        if (error !is ErrorResponse) {
+            logger.error("Unexpected error while handling an API request", error)
+            return response(ApiErrorCode.INTERNAL_ERROR)
+        }
+
         val status = error.statusCode
         val body = when {
             status == HttpStatus.NOT_FOUND -> ApiErrorCode.ROUTE_NOT_FOUND.toBody()
@@ -44,12 +49,6 @@ class ApiExceptionHandler {
             .headers(error.headers)
             .contentType(MediaType.APPLICATION_JSON)
             .body(body)
-    }
-
-    @ExceptionHandler(Exception::class)
-    fun handleUnexpectedError(error: Exception): ResponseEntity<ApiError> {
-        logger.error("Unexpected error while handling an API request", error)
-        return response(ApiErrorCode.INTERNAL_ERROR)
     }
 
     private fun response(code: ApiErrorCode): ResponseEntity<ApiError> =

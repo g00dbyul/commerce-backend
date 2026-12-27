@@ -4,8 +4,6 @@ import commerce.api.error.ApiErrorCode
 import commerce.api.error.ApiException
 import commerce.api.model.ProductResponse
 import org.springframework.stereotype.Service
-import reactor.core.publisher.Mono
-import java.time.Duration
 
 @Service
 class ProductService {
@@ -14,8 +12,9 @@ class ProductService {
         ProductResponse("1002", "리넨 셔츠", "가벼운 리넨 셔츠"),
     ).associateBy(ProductResponse::productId)
 
-    fun product(productId: String): Mono<ProductResponse> {
+    fun product(productId: String): ProductResponse {
         val product = products[productId] ?: throw ApiException(ApiErrorCode.PRODUCT_NOT_FOUND)
-        return Mono.just(product).delayElement(Duration.ofMillis(100))
+        Thread.sleep(100)
+        return product
     }
 }

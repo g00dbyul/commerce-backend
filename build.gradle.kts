@@ -38,14 +38,20 @@ configure(subprojects.filter { it.name != "api-contract" }) {
     dependencies {
         "implementation"(project(":api-contract"))
         "implementation"("org.springframework.boot:spring-boot-starter-validation")
-        "implementation"("org.springframework.boot:spring-boot-starter-webflux")
         "implementation"("tools.jackson.module:jackson-module-kotlin")
         "implementation"(kotlin("reflect"))
     }
 }
 
+configure(listOf(project(":product-api"), project(":price-api"), project(":inventory-api"), project(":review-api"))) {
+    dependencies {
+        "implementation"("org.springframework.boot:spring-boot-starter-webmvc")
+    }
+}
+
 project(":aggregator") {
     dependencies {
+        "implementation"("org.springframework.boot:spring-boot-starter-webflux")
         "implementation"("org.springframework.boot:spring-boot-starter-webclient")
         "implementation"("org.springframework.boot:spring-boot-starter-actuator")
         "testImplementation"("org.springframework.boot:spring-boot-starter-webflux-test")
